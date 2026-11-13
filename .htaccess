@@ -11,6 +11,11 @@ Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
     php_flag expose_php Off
 </IfModule>
 
+# Protect environment files containing database and initial-account credentials.
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
 # Rate limiting (basic)
 <IfModule mod_rewrite.c>
     RewriteEngine On
