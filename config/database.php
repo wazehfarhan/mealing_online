@@ -33,11 +33,18 @@ define('DB_HOST', $env_array['DB_HOST']);
 define('DB_USER', $env_array['DB_USER']);
 define('DB_PASS', $env_array['DB_PASS'] ?? '');
 define('DB_NAME', $env_array['DB_NAME']);
-define('ENVIRONMENT', $env_array['ENVIRONMENT'] ?? 'development');
+define('ENVIRONMENT', $env_array['ENVIRONMENT'] ?? 'production');
+define('WEB_SETUP_ENABLED', strtolower($env_array['WEB_SETUP_ENABLED'] ?? 'false') === 'true');
+define('INITIAL_SUPERADMIN_PASSWORD', $env_array['INITIAL_SUPERADMIN_PASSWORD'] ?? '');
+define('INITIAL_MANAGER_PASSWORD', $env_array['INITIAL_MANAGER_PASSWORD'] ?? '');
 
 // Site configuration
 define('SITE_NAME', 'Meal Management System');
-define('BASE_URL', 'http://' . $_SERVER['HTTP_HOST'] . str_replace($_SERVER['DOCUMENT_ROOT'], '', str_replace('\\', '/', dirname(__DIR__))) . '/');
+$http_host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$document_root = $_SERVER['DOCUMENT_ROOT'] ?? '';
+$project_path = str_replace('\\', '/', dirname(__DIR__));
+$base_path = $document_root !== '' ? str_replace(str_replace('\\', '/', $document_root), '', $project_path) : '';
+define('BASE_URL', 'http://' . $http_host . rtrim($base_path, '/') . '/');
 
 // Error reporting based on ENVIRONMENT (Task 1.2)
 if (ENVIRONMENT === 'development') {
@@ -127,8 +134,13 @@ function checkDatabaseTables() {
 }
 
 // Redirect to setup if tables are missing
-$missing_tables = checkDatabaseTables();
-if (!empty($missing_tables) && basename($_SERVER['PHP_SELF']) !== 'setup.php' && basename($_SERVER['PHP_SELF']) !== 'index.php') {
+$current_script = basename($_SERVER['PHP_SELF'] ?? '');
+if ($current_script !== 'setup.php') {
+    $missing_tables = checkDatabaseTables();
+} else {
+    $missing_tables = [];
+}
+if (!empty($missing_tables) && $current_script !== 'index.php') {
     header("Location: ../setup.php");
     exit();
 }
