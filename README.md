@@ -60,29 +60,26 @@ A comprehensive web-based application for managing meals in hostels, messes, and
    cd /Applications/XAMPP/xamppfiles/htdocs/mealing_online
    ```
 
-2. **Start Apache and MySQL** in XAMPP control panel
+2. **Configure `.env`**
+   - Copy `.env.example` to `.env` and set your database credentials.
+   - Set distinct `INITIAL_SUPERADMIN_PASSWORD` and `INITIAL_MANAGER_PASSWORD` values, each at least 12 characters.
+   - For local setup, use `ENVIRONMENT=development` and `WEB_SETUP_ENABLED=true`.
 
-3. **Access the setup page**
-   Open your browser and navigate to:
+3. **Initialize the database**
+   - For local development, start Apache and MySQL and open:
 
-   ```
-   http://localhost/mealing_online/setup.php
-   ```
+     ```
+     http://localhost/mealing_online/setup.php
+     ```
 
-4. **Follow the setup wizard**
-   - The system will automatically create the database and tables
-   - Default credentials will be created
+   - For production, set `ENVIRONMENT=production` and `WEB_SETUP_ENABLED=false`, then run `php setup.php` from a trusted server shell before making the site public. HTTP access to `setup.php` is disabled in production.
+   - On Nginx, deny access to dotfiles or keep `.env` outside the document root; `.htaccess` protection applies only to Apache.
+   - The installer only initializes an empty database; it cannot reset or modify an existing database.
+   - After setup, remove the initial password values from `.env`.
 
-### Default Login Credentials
+### Initial Login
 
-After setup, you can login with:
-
-| Role        | Username   | Password |
-| ----------- | ---------- | -------- |
-| Super Admin | superadmin | password |
-| Manager     | admin      | admin123 |
-
-⚠️ **Important**: Change the default passwords after first login!
+There are no default passwords. The initial `superadmin` and `admin` accounts use the distinct passwords configured in `.env` before setup.
 
 ## 📁 Project Structure
 
