@@ -225,29 +225,6 @@ ALTER TABLE `monthly_member_details`
   ADD CONSTRAINT `monthly_member_details_ibfk_2` FOREIGN KEY (`member_id`) REFERENCES `members` (`member_id`) ON DELETE CASCADE;
 
 -- --------------------------------------------------------
--- Insert default super admin user
--- Password: password (hashed with bcrypt)
--- --------------------------------------------------------
-
-INSERT INTO `users` (`username`, `email`, `password`, `role`, `is_active`) VALUES
-('superadmin', 'superadmin@mealsystem.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'super_admin', 1);
-
--- --------------------------------------------------------
--- Insert default house for testing
--- --------------------------------------------------------
-
-INSERT INTO `houses` (`house_name`, `house_code`, `description`, `created_by`) VALUES
-('Main House', 'MAIN001', 'Main living house for the system', 1);
-
--- --------------------------------------------------------
--- Insert default admin user
--- Password: admin123 (hashed with bcrypt)
--- --------------------------------------------------------
-
-INSERT INTO `users` (`username`, `email`, `password`, `role`, `house_id`, `is_active`) VALUES
-('admin', 'admin@mealsystem.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'manager', 1, 1);
-
--- --------------------------------------------------------
 -- Database triggers (optional)
 -- --------------------------------------------------------
 

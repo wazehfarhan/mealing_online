@@ -407,22 +407,6 @@ END$$
 DELIMITER ;
 
 -- ========================================
--- Default Data
--- ========================================
-
--- Default super admin user (password: password)
-INSERT INTO `users` (`username`, `email`, `password`, `role`, `is_active`) VALUES
-('superadmin', 'superadmin@mealsystem.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'super_admin', 1);
-
--- Default house
-INSERT INTO `houses` (`house_name`, `house_code`, `description`, `created_by`) VALUES
-('Main House', 'MAIN001', 'Main living house for the system', 1);
-
--- Default manager user (password: admin123)
-INSERT INTO `users` (`username`, `email`, `password`, `role`, `house_id`, `is_active`) VALUES
-('admin', 'admin@mealsystem.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'manager', 1, 1);
-
--- ========================================
 -- Views
 -- ========================================
 
