@@ -1,6 +1,18 @@
 <?php
 require_once 'config/database.php';
+if (PHP_SAPI !== 'cli') {
+    $is_local_request = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
+    if (ENVIRONMENT === 'production' || !WEB_SETUP_ENABLED || !$is_local_request) {
+        http_response_code(404);
+        exit('Not found.');
+    }
+}
+
 require_once 'includes/security.php';
+
+if (PHP_SAPI === 'cli' && ob_get_level() === 0) {
+    ob_start();
+}
 
 // First connect without selecting database
 $conn = mysqli_connect(DB_HOST, DB_USER, DB_PASS);
@@ -23,9 +35,21 @@ if (!mysqli_select_db($conn, DB_NAME)) {
 // Enable exception handling for mysqli
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-// Check if tables already exist
-$check_tables = mysqli_query($conn, "SHOW TABLES LIKE 'houses'");
-$tables_exist = mysqli_num_rows($check_tables) > 0;
+// Setup is only allowed on a database with no existing tables.
+$tables_result = mysqli_query($conn, "SHOW TABLES");
+if ($tables_result === false) {
+    die("Could not inspect database tables: " . mysqli_error($conn));
+}
+$tables_exist = mysqli_num_rows($tables_result) > 0;
+
+if (!$tables_exist && (
+    strlen(INITIAL_SUPERADMIN_PASSWORD) < 12
+    || strlen(INITIAL_MANAGER_PASSWORD) < 12
+    || hash_equals(INITIAL_SUPERADMIN_PASSWORD, INITIAL_MANAGER_PASSWORD)
+)) {
+    http_response_code(503);
+    exit('Set distinct INITIAL_SUPERADMIN_PASSWORD and INITIAL_MANAGER_PASSWORD values (at least 12 characters each) in .env before setup.');
+}
 
 ?>
 <!DOCTYPE html>
@@ -95,7 +119,7 @@ $tables_exist = mysqli_num_rows($check_tables) > 0;
         <?php if ($tables_exist): ?>
         <div class="alert alert-warning">
             <h4><i class="fas fa-exclamation-triangle me-2"></i>Database Already Exists</h4>
-            <p>The database tables already exist. Running setup again may cause issues.</p>
+            <p>The installer only runs on an empty database. It cannot reset or modify existing tables.</p>
         </div>
         
         <div class="text-center mt-4">
@@ -105,32 +129,6 @@ $tables_exist = mysqli_num_rows($check_tables) > 0;
             <a href="auth/login.php" class="btn btn-success btn-lg">
                 <i class="fas fa-sign-in-alt me-2"></i>Login Now
             </a>
-            <button type="button" class="btn btn-danger btn-lg" data-bs-toggle="modal" data-bs-target="#resetModal">
-                <i class="fas fa-redo me-2"></i>Reset Database
-            </button>
-        </div>
-        
-        <!-- Reset Modal -->
-        <div class="modal fade" id="resetModal" tabindex="-1">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header bg-danger text-white">
-                        <h5 class="modal-title"><i class="fas fa-exclamation-triangle me-2"></i>Reset Database</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="alert alert-danger">
-                            <strong>Warning:</strong> This will delete all existing data and recreate the database structure.
-                            This action cannot be undone!
-                        </div>
-                        <p>Are you sure you want to reset the database?</p>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <a href="setup.php?reset=1" class="btn btn-danger">Yes, Reset Database</a>
-                    </div>
-                </div>
-            </div>
         </div>
         
         <?php else: ?>
@@ -142,33 +140,6 @@ $tables_exist = mysqli_num_rows($check_tables) > 0;
         
         <div class="log-box">
             <?php
-            // Check if reset is requested
-            $reset = isset($_GET['reset']) ? $_GET['reset'] : 0;
-            
-            if ($reset == 1 && $tables_exist) {
-                // Drop all tables first
-                echo "<div class='info'>Resetting database...</div>";
-                
-                // Disable foreign key checks
-                mysqli_query($conn, "SET FOREIGN_KEY_CHECKS = 0");
-                
-                // Get all tables
-                $tables_result = mysqli_query($conn, "SHOW TABLES");
-                while ($table_row = mysqli_fetch_array($tables_result)) {
-                    $table = $table_row[0];
-                    $drop_query = "DROP TABLE IF EXISTS `$table`";
-                    if (mysqli_query($conn, $drop_query)) {
-                        echo "<div class='info'>Dropped table: $table</div>";
-                    } else {
-                        echo "<div class='error'>Failed to drop table $table: " . mysqli_error($conn) . "</div>";
-                    }
-                }
-                
-                // Re-enable foreign key checks
-                mysqli_query($conn, "SET FOREIGN_KEY_CHECKS = 1");
-                echo "<hr>";
-            }
-            
             // Read SQL file
             $sql_file = 'database/meal_system.sql';
             if (!file_exists($sql_file)) {
@@ -227,62 +198,63 @@ $tables_exist = mysqli_num_rows($check_tables) > 0;
             
             // Check if super admin user exists
             $check_superadmin = mysqli_query($conn, "SELECT user_id FROM users WHERE username = 'superadmin'");
-            if (mysqli_num_rows($check_superadmin) == 0) {
-                // Create superadmin user with random secure password
-                $superadmin_password = generateSecureRandomString(12);
-                $password = password_hash($superadmin_password, PASSWORD_DEFAULT);
-                $superadmin_sql = "INSERT INTO users (username, email, password, role, is_active)
-                                   VALUES ('superadmin', 'superadmin@mealsystem.com', '$password', 'super_admin', 1)";
-
-                if (mysqli_query($conn, $superadmin_sql)) {
-                    echo "<div class='success'>✓ Created super admin user</div>";
-                    $success_count++;
-                } else {
-                    echo "<div class='error'>✗ Failed to create super admin user: " . mysqli_error($conn) . "</div>";
-                    $error_count++;
-                }
+            $superadmin = mysqli_fetch_assoc($check_superadmin);
+            if (!$superadmin) {
+                $superadmin_password_hash = password_hash(INITIAL_SUPERADMIN_PASSWORD, PASSWORD_DEFAULT);
+                $superadmin_stmt = mysqli_prepare(
+                    $conn,
+                    "INSERT INTO users (username, email, password, role, is_active)
+                     VALUES ('superadmin', 'superadmin@mealsystem.com', ?, 'super_admin', 1)"
+                );
+                mysqli_stmt_bind_param($superadmin_stmt, "s", $superadmin_password_hash);
+                mysqli_stmt_execute($superadmin_stmt);
+                $superadmin_id = mysqli_insert_id($conn);
+                mysqli_stmt_close($superadmin_stmt);
+                echo "<div class='success'>✓ Created super admin user</div>";
+                $success_count++;
             } else {
+                $superadmin_id = (int) $superadmin['user_id'];
                 echo "<div class='info'>✓ Super admin user already exists</div>";
                 $skipped_count++;
             }
 
-            // Check if admin user exists
-            $check_admin = mysqli_query($conn, "SELECT user_id FROM users WHERE username = 'admin'");
-            if (mysqli_num_rows($check_admin) == 0) {
-                // Create admin user with random secure password
-                $admin_password = generateSecureRandomString(12);
-                $password = password_hash($admin_password, PASSWORD_DEFAULT);
-                $admin_sql = "INSERT INTO users (username, email, password, role, is_active)
-                              VALUES ('admin', 'admin@mealsystem.com', '$password', 'manager', 1)";
-
-                if (mysqli_query($conn, $admin_sql)) {
-                    echo "<div class='success'>✓ Created admin user</div>";
-                    $success_count++;
-                } else {
-                    echo "<div class='error'>✗ Failed to create admin user: " . mysqli_error($conn) . "</div>";
-                    $error_count++;
-                }
-            } else {
-                echo "<div class='info'>✓ Admin user already exists</div>";
-                $skipped_count++;
-            }
-            
             // Check if default house exists
             $check_house = mysqli_query($conn, "SELECT house_id FROM houses WHERE house_code = 'MAIN001'");
-            if (mysqli_num_rows($check_house) == 0) {
-                // Create default house
-                $house_sql = "INSERT INTO houses (house_name, house_code, description, created_by) 
-                              VALUES ('Main House', 'MAIN001', 'Main living house for the system', 1)";
-                
-                if (mysqli_query($conn, $house_sql)) {
-                    echo "<div class='success'>✓ Created default house</div>";
-                    $success_count++;
-                } else {
-                    echo "<div class='error'>✗ Failed to create default house: " . mysqli_error($conn) . "</div>";
-                    $error_count++;
-                }
+            $house = mysqli_fetch_assoc($check_house);
+            if (!$house) {
+                $house_stmt = mysqli_prepare(
+                    $conn,
+                    "INSERT INTO houses (house_name, house_code, description, created_by)
+                     VALUES ('Main House', 'MAIN001', 'Main living house for the system', ?)"
+                );
+                mysqli_stmt_bind_param($house_stmt, "i", $superadmin_id);
+                mysqli_stmt_execute($house_stmt);
+                $house_id = mysqli_insert_id($conn);
+                mysqli_stmt_close($house_stmt);
+                echo "<div class='success'>✓ Created default house</div>";
+                $success_count++;
             } else {
+                $house_id = (int) $house['house_id'];
                 echo "<div class='info'>✓ Default house already exists</div>";
+                $skipped_count++;
+            }
+
+            // Create the initial manager with an operator-provided password.
+            $check_admin = mysqli_query($conn, "SELECT user_id FROM users WHERE username = 'admin'");
+            if (mysqli_num_rows($check_admin) === 0) {
+                $manager_password_hash = password_hash(INITIAL_MANAGER_PASSWORD, PASSWORD_DEFAULT);
+                $manager_stmt = mysqli_prepare(
+                    $conn,
+                    "INSERT INTO users (username, email, password, role, house_id, is_active)
+                     VALUES ('admin', 'admin@mealsystem.com', ?, 'manager', ?, 1)"
+                );
+                mysqli_stmt_bind_param($manager_stmt, "si", $manager_password_hash, $house_id);
+                mysqli_stmt_execute($manager_stmt);
+                mysqli_stmt_close($manager_stmt);
+                echo "<div class='success'>✓ Created initial manager user</div>";
+                $success_count++;
+            } else {
+                echo "<div class='info'>✓ Initial manager user already exists</div>";
                 $skipped_count++;
             }
             ?>
@@ -298,14 +270,7 @@ $tables_exist = mysqli_num_rows($check_tables) > 0;
             <?php if ($error_count == 0): ?>
             <div class="alert alert-success mt-3">
                 <h4><i class="fas fa-check-circle me-2"></i>Setup Completed Successfully!</h4>
-                <p class="mb-2"><strong>Default Login Usernames:</strong></p>
-                <p class="mb-1"><strong>Super Admin:</strong> username: <strong>superadmin</strong></p>
-                <p class="mb-3"><strong>Admin:</strong> username: <strong>admin</strong></p>
-
-                <div class="alert alert-info">
-                    <i class="fas fa-info-circle me-2"></i>
-                    <strong>Security Note:</strong> Random secure passwords have been generated for all default accounts. Use the "Forgot Password" feature on the login page to reset the passwords and gain access.
-                </div>
+                <p class="mb-0">Initial accounts are <strong>superadmin</strong> and <strong>admin</strong>. Sign in using the distinct passwords configured in .env, then remove those initial password values from .env.</p>
             </div>
             <?php else: ?>
             <div class="alert alert-warning mt-3">
@@ -327,7 +292,7 @@ $tables_exist = mysqli_num_rows($check_tables) > 0;
         <?php endif; ?>
         
         <div class="mt-4 text-center text-muted">
-            <small>If you encounter issues, check your database credentials in config/database.php</small>
+            <small>If you encounter issues, check your database settings in .env</small>
         </div>
     </div>
     
