@@ -41,7 +41,7 @@ if (!$member) {
 }
 
 // Handle join token submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] == 'use_token') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) && $_POST['action'] == 'use_token') {
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $errors[] = "Security token invalid. Please try again.";
         audit_log_event('member.join_request.rejected', [
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 }
 
 // Handle house code search and request
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] == 'search_house') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) && $_POST['action'] == 'search_house') {
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $errors[] = "Security token invalid. Please try again.";
     } else {
@@ -133,7 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 }
 
 // Handle cancel join request
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] == 'cancel_join_request') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) && $_POST['action'] == 'cancel_join_request') {
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $_SESSION['error'] = "Security token invalid. Please try again.";
         audit_log_event('member.join_request.cancel.rejected', [
@@ -154,7 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 }
 
 // Handle cancel leave request
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] == 'cancel_leave_request') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['action']) && $_POST['action'] == 'cancel_leave_request') {
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $_SESSION['error'] = "Security token invalid. Please try again.";
         header("Location: join_request.php");
@@ -170,7 +170,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     exit();
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($errors)) {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && !empty($errors)) {
     audit_log_event('member.join_request.rejected', [
         'member_id' => (int) $member_id,
         'action' => $_POST['action'] ?? 'unknown',

@@ -31,7 +31,7 @@ function getMemberData($conn, $member_id) {
     return $data;
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($errors)) {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && !empty($errors)) {
     audit_log_event('member.leave_request.rejected', [
         'member_id' => (int) $member_id,
         'action' => $_POST['action'] ?? 'unknown',
@@ -75,7 +75,7 @@ mysqli_stmt_close($stats_stmt);
 // Generate CSRF token
 $csrf_token = generateCSRFToken();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     // Verify CSRF token
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $errors[] = "Security token invalid. Please try again.";
