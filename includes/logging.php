@@ -343,15 +343,6 @@ function audit_log_event(string $action, array $details = []): void {
         $roots[] = $logs_dir;
     }
 
-    $document_root = $_SERVER['DOCUMENT_ROOT'] ?? '';
-    $server_logs_dir = $document_root !== ''
-        ? dirname(rtrim($document_root, DIRECTORY_SEPARATOR)) . DIRECTORY_SEPARATOR . 'logs'
-        : '';
-    if ($server_logs_dir !== '' && is_dir($server_logs_dir) && is_writable($server_logs_dir)
-        && !in_array($server_logs_dir, $roots, true)) {
-        $roots[] = $server_logs_dir;
-    }
-
     $filename = date('Y-m-d') . '.log';
     foreach ($roots as $root) {
         $house_log_dir = $root . DIRECTORY_SEPARATOR . $house_directory;
