@@ -225,12 +225,10 @@ $total_pages = ceil($total_records / $per_page);
 $deposits = [];
 if ($total_records > 0) {
     $query = "SELECT d.*, m.name as member_name,
-                     u1.username as created_by_name,
-                     u2.username as updated_by_name
+                     u1.username as created_by_name
               FROM deposits d
               JOIN members m ON d.member_id = m.member_id AND d.house_id = m.house_id
               LEFT JOIN users u1 ON d.created_by = u1.user_id
-              LEFT JOIN users u2 ON d.updated_by = u2.user_id
               WHERE $aliased_where
               ORDER BY d.deposit_date DESC, d.deposit_id DESC
               LIMIT ? OFFSET ?";
@@ -488,8 +486,6 @@ if ($summary_result) {
                                 </td>
                                 <td>
                                     <?php if (!empty($deposit['updated_at']) && $deposit['updated_at'] != $deposit['created_at']): ?>
-                                        <?php echo htmlspecialchars($deposit['updated_by_name'] ?: 'System'); ?>
-                                        <br>
                                         <small class="text-muted"><?php echo date('M d, Y h:i A', strtotime($deposit['updated_at'])); ?></small>
                                     <?php else: ?>
                                         <span class="text-muted">Not updated</span>
