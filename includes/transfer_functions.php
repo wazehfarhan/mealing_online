@@ -154,7 +154,7 @@ function generateJoinToken($house_id, $member_id = null, $token_type = 'house_tr
             VALUES (?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($conn, $sql);
     $created_by = $_SESSION['user_id'] ?? null;
-    mysqli_stmt_bind_param($stmt, "siisss", $token, $house_id, $member_id, $token_type, $expires_at, $created_by);
+    mysqli_stmt_bind_param($stmt, "siissi", $token, $house_id, $member_id, $token_type, $expires_at, $created_by);
     
     if (mysqli_stmt_execute($stmt)) {
         audit_log_event('member.house_transfer_token.generated', [

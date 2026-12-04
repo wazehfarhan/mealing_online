@@ -38,7 +38,7 @@ class RateLimiter {
         }
         
         $sql = "SELECT is_blocked, locked_until FROM login_attempts 
-                WHERE identifier = ? AND (is_blocked = 1 OR locked_until > NOW())
+                WHERE identifier = ? AND (is_blocked = 1 OR locked_until > UTC_TIMESTAMP())
                 ORDER BY locked_until DESC LIMIT 1";
         $stmt = mysqli_prepare($this->conn, $sql);
         if (!$stmt) {
@@ -56,7 +56,7 @@ class RateLimiter {
                 return true;
             }
             // If lockout time hasn't passed, return true
-            if ($row['locked_until'] && strtotime($row['locked_until']) > time()) {
+            if ($row['locked_until'] && strtotime($row['locked_until'] . ' UTC') > time()) {
                 return true;
             }
         }
@@ -74,12 +74,10 @@ class RateLimiter {
         }
         
         $ip_address = $this->getClientIp();
-        $current_time = date('Y-m-d H:i:s');
-        
         // Check if this identifier has a recent attempt
         $check_sql = "SELECT attempt_id, attempts FROM login_attempts 
-                     WHERE identifier = ? AND last_attempt > DATE_SUB(NOW(), INTERVAL 1 HOUR)
-                     LIMIT 1";
+                      WHERE identifier = ? AND last_attempt > DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 HOUR)
+                      LIMIT 1";
         $check_stmt = mysqli_prepare($this->conn, $check_sql);
         if (!$check_stmt) {
             return false;
@@ -98,11 +96,11 @@ class RateLimiter {
             
             // Lock out after max attempts
             if ($new_attempts >= $this->max_attempts) {
-                $locked_until = date('Y-m-d H:i:s', time() + $this->lockout_duration);
+                $locked_until = gmdate('Y-m-d H:i:s', time() + $this->lockout_duration);
             }
             
             $update_sql = "UPDATE login_attempts 
-                          SET attempts = ?, locked_until = ?, last_attempt = NOW(), ip_address = ?
+                          SET attempts = ?, locked_until = ?, last_attempt = UTC_TIMESTAMP(), ip_address = ?
                           WHERE identifier = ?";
             $update_stmt = mysqli_prepare($this->conn, $update_sql);
             if (!$update_stmt) {
@@ -119,7 +117,7 @@ class RateLimiter {
             
             // Insert new attempt record
             $insert_sql = "INSERT INTO login_attempts (identifier, ip_address, attempts, last_attempt) 
-                          VALUES (?, ?, 1, NOW())";
+                          VALUES (?, ?, 1, UTC_TIMESTAMP())";
             $insert_stmt = mysqli_prepare($this->conn, $insert_sql);
             if (!$insert_stmt) {
                 return false;
@@ -163,7 +161,7 @@ class RateLimiter {
         }
         
         $sql = "SELECT attempts FROM login_attempts 
-                WHERE identifier = ? AND last_attempt > DATE_SUB(NOW(), INTERVAL 1 HOUR)
+                WHERE identifier = ? AND last_attempt > DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 HOUR)
                 ORDER BY last_attempt DESC LIMIT 1";
         $stmt = mysqli_prepare($this->conn, $sql);
         if (!$stmt) {
@@ -188,7 +186,7 @@ class RateLimiter {
      */
     public function cleanupOldAttempts() {
         $sql = "DELETE FROM login_attempts 
-                WHERE last_attempt < DATE_SUB(NOW(), INTERVAL 24 HOUR)";
+                WHERE last_attempt < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 24 HOUR)";
         mysqli_query($this->conn, $sql);
     }
 }

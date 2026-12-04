@@ -18,7 +18,7 @@ $errors = [];
 $success = '';
 
 // Handle approval actions FIRST before fetching data
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     // Verify CSRF token
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $errors[] = "Security validation failed. Please try again.";
@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                          total_deposits, total_meals, archived_at, archived_by)
                                         VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), ?)";
                         $archive_stmt = mysqli_prepare($conn, $archive_sql);
-                        mysqli_stmt_bind_param($archive_stmt, "issisiii", 
+                        mysqli_stmt_bind_param($archive_stmt, "isssiddi",
                             $member_id, $member['name'], $member['email'], $member['phone'], 
                             $member['house_id'], $balance['total_deposits'], $balance['total_meals'], 
                             $manager_id);
@@ -222,7 +222,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                              total_deposits, total_meals, archived_at, archived_by)
                                             VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), ?)";
                             $archive_stmt = mysqli_prepare($conn, $archive_sql);
-                            mysqli_stmt_bind_param($archive_stmt, "issisiii", 
+                            mysqli_stmt_bind_param($archive_stmt, "isssiddi",
                                 $member_id, $member['name'], $member['email'], $member['phone'],
                                 $old_house_id, $balance['total_deposits'], $balance['total_meals'], 
                                 $manager_id);
@@ -426,7 +426,7 @@ $history_sql = "
     LEFT JOIN houses h_to ON l.to_house_id = h_to.house_id
     LEFT JOIN users u ON l.performed_by = u.user_id
     WHERE (l.from_house_id = ? OR l.to_house_id = ?)
-    ORDER BY l.performed_at DESC
+    ORDER BY l.log_id DESC
     LIMIT 50
 ";
 $history_stmt = mysqli_prepare($conn, $history_sql);
