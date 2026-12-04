@@ -34,9 +34,9 @@ CREATE TABLE IF NOT EXISTS `house_transfers_log` (
     `member_id` INT(11) NOT NULL,
     `from_house_id` INT(11) DEFAULT NULL,
     `to_house_id` INT(11) DEFAULT NULL,
-    `action` ENUM('leave_requested', 'leave_approved', 'leave_rejected',
-                  'join_requested', 'join_approved', 'join_rejected',
-                  'transferred', 'archived') NOT NULL,
+    `action` ENUM('join', 'transfer', 'leave_requested', 'leave_approved', 'leave_rejected',
+                  'leave_cancelled', 'join_requested', 'join_approved', 'join_rejected',
+                  'transferred', 'archived', 'deleted', 'deactivated') NOT NULL,
     `performed_by` INT(11) NOT NULL,
     `performed_at` TIMESTAMP NOT NULL DEFAULT current_timestamp(),
     `notes` TEXT DEFAULT NULL,
@@ -68,11 +68,11 @@ CREATE TABLE IF NOT EXISTS `previous_houses` (
 CREATE TABLE IF NOT EXISTS `join_tokens` (
     `token_id` INT(11) NOT NULL AUTO_INCREMENT,
     `token` VARCHAR(100) NOT NULL UNIQUE,
-    `house_id` INT(11) NOT NULL,
+    `house_id` INT(11) DEFAULT NULL,
     `member_id` INT(11) DEFAULT NULL,
-    `token_type` ENUM('member_invite', 'house_transfer') DEFAULT 'member_invite',
+    `token_type` ENUM('member_invite', 'house_transfer') NOT NULL DEFAULT 'member_invite',
     `expires_at` DATETIME NOT NULL,
-    `is_used` TINYINT(1) DEFAULT 0,
+    `is_used` TINYINT(1) NOT NULL DEFAULT 0,
     `used_by` INT(11) DEFAULT NULL,
     `used_at` DATETIME DEFAULT NULL,
     `created_by` INT(11) DEFAULT NULL,
@@ -80,7 +80,8 @@ CREATE TABLE IF NOT EXISTS `join_tokens` (
     PRIMARY KEY (`token_id`),
     KEY `idx_house` (`house_id`),
     KEY `idx_member` (`member_id`),
-    KEY `idx_token` (`token`)
+    KEY `idx_token` (`token`),
+    KEY `idx_house_type_created` (`house_id`, `token_type`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- =====================================
