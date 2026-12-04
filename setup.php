@@ -14,15 +14,17 @@ if (PHP_SAPI === 'cli' && ob_get_level() === 0) {
     ob_start();
 }
 
-// First connect without selecting database
-$conn = mysqli_connect(DB_HOST, DB_USER, DB_PASS);
+// The installer may create the database; normal application requests never do.
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+$conn = mysqli_connect(DB_HOST, DB_USER, DB_PASS, '', DB_PORT);
 
 if (!$conn) {
     die("Could not connect to MySQL: " . mysqli_connect_error());
 }
 
 // Create database if not exists
-$create_db = "CREATE DATABASE IF NOT EXISTS " . DB_NAME . " CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
+$quoted_db_name = '`' . str_replace('`', '``', DB_NAME) . '`';
+$create_db = "CREATE DATABASE IF NOT EXISTS $quoted_db_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
 if (!mysqli_query($conn, $create_db)) {
     die("Error creating database: " . mysqli_error($conn));
 }
@@ -31,9 +33,6 @@ if (!mysqli_query($conn, $create_db)) {
 if (!mysqli_select_db($conn, DB_NAME)) {
     die("Error selecting database: " . mysqli_error($conn));
 }
-
-// Enable exception handling for mysqli
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Setup is only allowed on a database with no existing tables.
 $tables_result = mysqli_query($conn, "SHOW TABLES");
