@@ -84,7 +84,7 @@ if ($previous_houses_stmt) {
 $info_sql = "SELECT m.*, h.house_name, h.house_code, u.username 
             FROM members m
             LEFT JOIN houses h ON m.house_id = h.house_id
-            LEFT JOIN users u ON m.user_id = u.user_id
+            LEFT JOIN users u ON m.member_id = u.member_id
             WHERE m.member_id = ?";
 $info_stmt = mysqli_prepare($conn, $info_sql);
 $member_info = null; // Initialize variable

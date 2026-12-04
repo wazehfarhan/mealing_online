@@ -45,7 +45,7 @@ if (!$user) {
 }
 
 // Process form submissions
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!verifyCSRFToken()) {
         http_response_code(403);
         $error = "Your session security check failed. Please refresh the page and try again.";
