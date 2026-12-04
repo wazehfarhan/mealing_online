@@ -3,6 +3,7 @@
 session_start();
 require_once '../config/database.php';
 require_once '../includes/logging.php';
+require_once '../includes/csrf.php';
 init_logging();
 
 if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
@@ -32,8 +33,11 @@ $error = '';
 $success = '';
 
 // Handle form submissions
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['create_house'])) {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
+        http_response_code(403);
+        $error = "Security token invalid. Please try again.";
+    } elseif (isset($_POST['create_house'])) {
         $house_name = trim($_POST['house_name']);
         $description = trim($_POST['description']);
         
@@ -334,10 +338,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="tab-content" id="houseTabContent">
                     <!-- Create House Tab -->
                     <div class="tab-pane fade show active" id="create" role="tabpanel">
-<form method="POST" action="">
-    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(generateCSRFToken()); ?>">
-    <div class="mb-3">
                         <form method="POST" class="needs-validation" novalidate>
+                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(generateCSRFToken()); ?>">
                             <div class="mb-3">
                                 <label for="house_name" class="form-label">House Name *</label>
                                 <input type="text" class="form-control" id="house_name" name="house_name" 
@@ -363,13 +365,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </button>
                         </form>
                     </div>
-<form method="POST" action="">
-    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(generateCSRFToken()); ?>">
-    <div class="mb-4">
                     
                     <!-- Join House Tab -->
                     <div class="tab-pane fade" id="join" role="tabpanel">
                         <form method="POST" class="needs-validation" novalidate>
+                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(generateCSRFToken()); ?>">
                             <div class="mb-4">
                                 <label for="house_code" class="form-label">House Code *</label>
                                 <input type="text" class="form-control text-uppercase" id="house_code" 

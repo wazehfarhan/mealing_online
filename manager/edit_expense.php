@@ -26,10 +26,9 @@ $conn = getConnection();
 $expense_id = intval($_GET['id']);
 
 // Get expense details with house verification
-$sql = "SELECT e.*, u.username as created_by_name, u2.username as updated_by_name
+$sql = "SELECT e.*, u.username as created_by_name
         FROM expenses e 
         LEFT JOIN users u ON e.created_by = u.user_id 
-        LEFT JOIN users u2 ON e.updated_by = u2.user_id
         WHERE e.expense_id = ? AND e.house_id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "ii", $expense_id, $house_id);
@@ -59,7 +58,7 @@ $categories = ['Rice', 'Fish', 'Meat', 'Vegetables', 'Spices', 'Oil', 'Food', 'O
 $csrf_token = generateCSRFToken();
 
 // Handle form submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     // Verify CSRF token
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $error = "Security token invalid. Please try again.";
@@ -68,8 +67,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $category = is_string($_POST['category'] ?? null) ? $_POST['category'] : '';
         $description = is_string($_POST['description'] ?? null) ? trim($_POST['description']) : '';
         $expense_date = is_string($_POST['expense_date'] ?? null) ? $_POST['expense_date'] : '';
-        $updated_by = $_SESSION['user_id'];
-
         $date_parts = explode('-', $expense_date);
         $valid_date = count($date_parts) === 3
             && checkdate((int) $date_parts[1], (int) $date_parts[2], (int) $date_parts[0]);
@@ -86,11 +83,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         // Update expense
         $update_sql = "UPDATE expenses SET amount = ?, category = ?, description = ?, 
-                      expense_date = ?, updated_by = ?, updated_at = NOW() 
+                      expense_date = ?, updated_at = NOW()
                       WHERE expense_id = ? AND house_id = ?";
         $update_stmt = mysqli_prepare($conn, $update_sql);
-        mysqli_stmt_bind_param($update_stmt, "dsssiii", $amount, $category, $description, 
-                              $expense_date, $updated_by, $expense_id, $house_id);
+        mysqli_stmt_bind_param($update_stmt, "dsssii", $amount, $category, $description,
+                              $expense_date, $expense_id, $house_id);
         
         if (mysqli_stmt_execute($update_stmt)) {
             $success = "Expense updated successfully!";
@@ -109,10 +106,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
             
             // Refresh expense data
-            $sql = "SELECT e.*, u.username as created_by_name, u2.username as updated_by_name
+            $sql = "SELECT e.*, u.username as created_by_name
                     FROM expenses e 
                     LEFT JOIN users u ON e.created_by = u.user_id 
-                    LEFT JOIN users u2 ON e.updated_by = u2.user_id
                     WHERE e.expense_id = ? AND e.house_id = ?";
             $stmt = mysqli_prepare($conn, $sql);
             mysqli_stmt_bind_param($stmt, "ii", $expense_id, $house_id);
@@ -342,9 +338,6 @@ require_once '../includes/header.php';
                         <p><strong>Created At:</strong> <?php echo date('M d, Y h:i A', strtotime($original_expense['created_at'])); ?></p>
                         <?php if (!empty($original_expense['updated_at']) && $original_expense['updated_at'] != $original_expense['created_at']): ?>
                         <p><strong>Last Updated:</strong> <?php echo date('M d, Y h:i A', strtotime($original_expense['updated_at'])); ?></p>
-                        <?php if (!empty($original_expense['updated_by_name'])): ?>
-                        <p><strong>Updated By:</strong> <?php echo htmlspecialchars($original_expense['updated_by_name'], ENT_QUOTES, 'UTF-8'); ?></p>
-                        <?php endif; ?>
                         <?php endif; ?>
                     </div>
                 </div>
