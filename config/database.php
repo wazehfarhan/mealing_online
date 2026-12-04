@@ -29,14 +29,25 @@ foreach ($required_config as $config_var) {
     }
 }
 
+$db_port = filter_var(
+    $env_array['DB_PORT'] ?? '3306',
+    FILTER_VALIDATE_INT,
+    ['options' => ['min_range' => 1, 'max_range' => 65535]]
+);
+if ($db_port === false) {
+    die("Error: DB_PORT in .env must be an integer between 1 and 65535.");
+}
+
 define('DB_HOST', $env_array['DB_HOST']);
 define('DB_USER', $env_array['DB_USER']);
 define('DB_PASS', $env_array['DB_PASS'] ?? '');
 define('DB_NAME', $env_array['DB_NAME']);
+define('DB_PORT', $db_port);
 define('ENVIRONMENT', $env_array['ENVIRONMENT'] ?? 'production');
 define('WEB_SETUP_ENABLED', strtolower($env_array['WEB_SETUP_ENABLED'] ?? 'false') === 'true');
 define('INITIAL_SUPERADMIN_PASSWORD', $env_array['INITIAL_SUPERADMIN_PASSWORD'] ?? '');
 define('INITIAL_MANAGER_PASSWORD', $env_array['INITIAL_MANAGER_PASSWORD'] ?? '');
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Site configuration
 define('SITE_NAME', 'Meal Management System');
@@ -58,46 +69,36 @@ if (ENVIRONMENT === 'development') {
 }
 
 // Create connection with error handling
-function getConnection() {
+function getConnection(): mysqli {
     static $conn = null;
-    
-    // Check if existing connection is still alive
-    if ($conn !== null) {
-        if (!@mysqli_ping($conn)) {
-            @mysqli_close($conn);
-            $conn = null; // Force reconnection
-        }
+
+    if ($conn instanceof mysqli) {
+        return $conn;
     }
-    
-    if ($conn === null) {
-        // Use TCP connection instead of socket for better compatibility
-        $host = DB_HOST;
-        if ($host === 'localhost') {
-            $host = '127.0.0.1';
-        }
-        
-        // First, try to connect without selecting database
-        $conn = mysqli_connect($host, DB_USER, DB_PASS, '', 3306);
-        
-        if (!$conn) {
-            die("Connection failed: " . mysqli_connect_error() . "\nHost: " . $host . "\nUser: " . DB_USER);
-        }
-        
-        // Create database if it doesn't exist
-        $create_db = "CREATE DATABASE IF NOT EXISTS " . DB_NAME . " CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
-        if (!mysqli_query($conn, $create_db)) {
-            die("Error creating database: " . mysqli_error($conn));
-        }
-        
-        // Select database
-        if (!mysqli_select_db($conn, DB_NAME)) {
-            die("Error selecting database: " . mysqli_error($conn));
-        }
-        
-        // Set charset
-        mysqli_set_charset($conn, "utf8mb4");
+
+    $host = DB_HOST;
+    if ($host === 'localhost') {
+        $host = '127.0.0.1';
     }
-    
+
+    try {
+        $conn = mysqli_connect($host, DB_USER, DB_PASS, DB_NAME, DB_PORT);
+        if ($conn === false) {
+            throw new mysqli_sql_exception((string) mysqli_connect_error(), mysqli_connect_errno());
+        }
+
+        mysqli_set_charset($conn, 'utf8mb4');
+        mysqli_query($conn, "SET time_zone = '+00:00'");
+    } catch (mysqli_sql_exception $exception) {
+        error_log('Database connection failed: ' . $exception->getMessage());
+        if (PHP_SAPI === 'cli') {
+            throw new RuntimeException('Unable to connect to the configured database.', 0, $exception);
+        }
+
+        http_response_code(503);
+        exit('The database is temporarily unavailable. Please try again later.');
+    }
+
     return $conn;
 }
 
@@ -115,12 +116,16 @@ function checkDatabaseTables() {
         if ($stmt) {
             $db_name = defined('DB_NAME') ? DB_NAME : 'meal_management';
             mysqli_stmt_bind_param($stmt, "ss", $db_name, $table);
-            mysqli_stmt_execute($stmt);
+            if (!mysqli_stmt_execute($stmt)) {
+                throw new RuntimeException('Unable to check whether required database tables exist.');
+            }
             $result = mysqli_stmt_get_result($stmt);
             if (!$result || mysqli_num_rows($result) == 0) {
                 $missing_tables[] = $table;
             }
-            mysqli_stmt_close($stmt);
+            if (!mysqli_stmt_close($stmt)) {
+                throw new RuntimeException('Unable to close database metadata statement.');
+            }
         } else {
             // Fallback to SHOW TABLES if prepared statement fails
             $result = mysqli_query($conn, "SHOW TABLES LIKE '" . mysqli_real_escape_string($conn, $table) . "'");
