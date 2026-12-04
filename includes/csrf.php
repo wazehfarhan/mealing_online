@@ -58,5 +58,4 @@ function requireCSRF() {
     }
     return true;
 }
-?>
 

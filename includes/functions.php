@@ -1578,7 +1578,7 @@ class Functions {
                              total_deposits, total_meals, archived_at, archived_by)
                             VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), ?)";
             $archive_stmt = mysqli_prepare($this->conn, $archive_sql);
-            mysqli_stmt_bind_param($archive_stmt, "issisiii", 
+            mysqli_stmt_bind_param($archive_stmt, "isssiddi",
                 $member_id, $member['name'], $member['email'], $member['phone'], 
                 $member['house_id'], $balance['total_deposits'], $balance['total_meals'], 
                 $performed_by);
