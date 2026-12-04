@@ -34,12 +34,10 @@ $deposit_id = intval($_GET['id']);
 
 // Get deposit details with house verification
 $sql = "SELECT d.*, m.name as member_name, 
-               u1.username as created_by_name, 
-               u2.username as updated_by_name
+               u1.username as created_by_name
         FROM deposits d 
         JOIN members m ON d.member_id = m.member_id AND d.house_id = m.house_id
         LEFT JOIN users u1 ON d.created_by = u1.user_id 
-        LEFT JOIN users u2 ON d.updated_by = u2.user_id
         WHERE d.deposit_id = ? AND d.house_id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "ii", $deposit_id, $house_id);
@@ -68,7 +66,7 @@ $all_members = $members_result ? mysqli_fetch_all($members_result, MYSQLI_ASSOC)
 $csrf_token = generateCSRFToken();
 
 // Handle form submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     // Verify CSRF token
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $error = "Security token invalid. Please try again.";
@@ -81,7 +79,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $amount = floatval($_POST['amount']);
         $deposit_date = $_POST['deposit_date'] ?? '';
         $description = $_POST['description'] ?? '';
-        $updated_by = $_SESSION['user_id'];
     
     // Validation
     if (empty($member_id) || $member_id <= 0) {
@@ -103,13 +100,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (mysqli_stmt_num_rows($member_check_stmt) == 0) {
             $error = "Selected member does not belong to your house";
         } else {
-            // Update deposit with updated_at timestamp and updated_by
+            // Update the deposit timestamp; this schema does not track the editor.
             $update_sql = "UPDATE deposits SET member_id = ?, amount = ?, deposit_date = ?, 
-                          description = ?, updated_by = ?, updated_at = NOW() 
+                          description = ?, updated_at = NOW()
                           WHERE deposit_id = ? AND house_id = ?";
             $update_stmt = mysqli_prepare($conn, $update_sql);
-            mysqli_stmt_bind_param($update_stmt, "idssiii", $member_id, $amount, $deposit_date, 
-                                  $description, $updated_by, $deposit_id, $house_id);
+            mysqli_stmt_bind_param($update_stmt, "idssii", $member_id, $amount, $deposit_date,
+                                  $description, $deposit_id, $house_id);
             
             if (mysqli_stmt_execute($update_stmt)) {
                 $success = "Deposit updated successfully!";
@@ -125,12 +122,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 // Refresh deposit data
                 $sql = "SELECT d.*, m.name as member_name, 
-                               u1.username as created_by_name, 
-                               u2.username as updated_by_name
+                               u1.username as created_by_name
                         FROM deposits d 
                         JOIN members m ON d.member_id = m.member_id AND d.house_id = m.house_id
                         LEFT JOIN users u1 ON d.created_by = u1.user_id 
-                        LEFT JOIN users u2 ON d.updated_by = u2.user_id
                         WHERE d.deposit_id = ? AND d.house_id = ?";
                 $stmt = mysqli_prepare($conn, $sql);
                 mysqli_stmt_bind_param($stmt, "ii", $deposit_id, $house_id);
@@ -151,6 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'deposit_id' => $deposit_id,
             'reason' => 'validation_or_house_membership',
         ]);
+    }
     }
 }
 
@@ -177,6 +173,8 @@ mysqli_stmt_bind_param($member_month_stmt, "issi", $deposit['member_id'], $month
 mysqli_stmt_execute($member_month_stmt);
 $member_month_result = mysqli_stmt_get_result($member_month_stmt);
 $member_month_total = mysqli_fetch_assoc($member_month_result);
+
+require_once '../includes/header.php';
 ?>
 <div class="row">
     <div class="col-lg-6 mx-auto">
@@ -314,9 +312,6 @@ $member_month_total = mysqli_fetch_assoc($member_month_result);
                         
                         <?php if (!empty($deposit['updated_at']) && $deposit['updated_at'] != $deposit['created_at']): ?>
                         <p><strong>Last Updated:</strong> <?php echo date('M d, Y h:i A', strtotime($deposit['updated_at'])); ?></p>
-                        <?php if (!empty($deposit['updated_by_name'])): ?>
-                        <p><strong>Updated By:</strong> <?php echo $deposit['updated_by_name']; ?></p>
-                        <?php endif; ?>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -338,5 +333,4 @@ $member_month_total = mysqli_fetch_assoc($member_month_result);
 <?php 
 mysqli_close($conn);
 require_once '../includes/footer.php'; 
-}
 ?>

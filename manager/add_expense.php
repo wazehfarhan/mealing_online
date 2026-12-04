@@ -26,14 +26,14 @@ $success = '';
 $categories = ['Rice', 'Fish', 'Meat', 'Vegetables', 'Spices', 'Oil', 'Food', 'Others'];
 
 // Handle form submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     // Verify CSRF token
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $error = "Security token invalid. Please try again.";
         audit_log_event('manager.expense.create.rejected', ['reason' => 'invalid_csrf_token']);
     } else {
     $amount = floatval($_POST['amount']);
-    $category = $_POST['category'] ?? '';
+    $category = is_string($_POST['category'] ?? null) ? $_POST['category'] : '';
     $description = $_POST['description'] ?? '';
     $expense_date = $_POST['expense_date'] ?? '';
     $created_by = $_SESSION['user_id'];
@@ -43,8 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Expense date is required";
     } elseif ($amount <= 0) {
         $error = "Amount must be greater than 0";
-    } elseif (empty($category)) {
-        $error = "Category is required";
+    } elseif (!in_array($category, $categories, true)) {
+        $error = "Select a valid category";
     } else {
         // Insert new expense with house_id
         $insert_sql = "INSERT INTO expenses (house_id, amount, category, description, expense_date, created_by, created_at) 
