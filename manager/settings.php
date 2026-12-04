@@ -41,7 +41,7 @@ $message = '';
 $error = '';
 
 // Handle house join status toggle
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_join_status'])) {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['toggle_join_status'])) {
     // Verify CSRF token
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         audit_log_event('manager.house.join_status.rejected', ['reason' => 'invalid_csrf_token']);
@@ -91,7 +91,7 @@ if (!$house) {
 $current_user = $auth->getCurrentUser();
 
 // Handle AJAX house update
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_house'])) {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['update_house'])) {
     // Verify CSRF token
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         audit_log_event('manager.house.update.rejected', ['reason' => 'invalid_csrf_token']);
@@ -243,7 +243,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_house'])) {
 }
 
 // Handle member updates and invites (NON-AJAX)
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     // Update member
     if (isset($_POST['update_member'])) {
         $member_id = intval($_POST['member_id']);

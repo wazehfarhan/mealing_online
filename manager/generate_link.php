@@ -67,7 +67,7 @@ $result = mysqli_stmt_get_result($stmt);
 $members_active_tokens = mysqli_fetch_all($result, MYSQLI_ASSOC);
 
 // Handle form submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     // Verify CSRF token
     if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
         $error = "Security validation failed. Please try again.";
@@ -240,7 +240,7 @@ $transfer_error = '';
 $transfer_success = '';
 $transfer_token = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_transfer_token'])) {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['generate_transfer_token'])) {
     // Generate a transfer token for existing members from other houses
     $transfer_token = strtoupper(bin2hex(random_bytes(8)));
     $expires_at = date('Y-m-d H:i:s', strtotime('+30 days'));
@@ -249,7 +249,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_transfer_tok
             VALUES (?, ?, NULL, 'house_transfer', ?, ?)";
     $stmt = mysqli_prepare($conn, $sql);
     $created_by = $_SESSION['user_id'];
-    mysqli_stmt_bind_param($stmt, "siss", $transfer_token, $house_id, $expires_at, $created_by);
+    mysqli_stmt_bind_param($stmt, "sisi", $transfer_token, $house_id, $expires_at, $created_by);
     
     if (mysqli_stmt_execute($stmt)) {
         $transfer_success = "Transfer token generated successfully!";
