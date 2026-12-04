@@ -9,7 +9,7 @@
 --   - dashboard_cache.sql
 --   - complete_database_fix.sql
 -- 
--- For EXISTING installations, run the individual migration files instead.
+-- For EXISTING installations, run database_updates.sql instead.
 -- =====================================================================
 
 -- Create database if not exists
@@ -102,7 +102,7 @@ CREATE TABLE IF NOT EXISTS `expenses` (
   `expense_id` int(11) NOT NULL AUTO_INCREMENT,
   `house_id` int(11) NOT NULL,
   `amount` decimal(10,2) NOT NULL,
-  `category` enum('Rice','Fish','Meat','Vegetables','Gas','Internet','Utility','Others') NOT NULL DEFAULT 'Others',
+  `category` enum('Rice','Fish','Meat','Vegetables','Gas','Internet','Utility','Spices','Oil','Food','Others') NOT NULL DEFAULT 'Others',
   `description` text DEFAULT NULL,
   `expense_date` date NOT NULL,
   `created_by` int(11) NOT NULL,
@@ -290,9 +290,9 @@ CREATE TABLE IF NOT EXISTS `house_transfers_log` (
   `member_id` int(11) NOT NULL,
   `from_house_id` int(11) DEFAULT NULL,
   `to_house_id` int(11) DEFAULT NULL,
-  `action` enum('leave_requested','leave_approved','leave_rejected',
-                'join_requested','join_approved','join_rejected',
-                'transferred','archived') NOT NULL,
+  `action` enum('join','transfer','leave_requested','leave_approved','leave_rejected',
+                'leave_cancelled','join_requested','join_approved','join_rejected',
+                'transferred','archived','deleted','deactivated') NOT NULL,
   `performed_by` int(11) NOT NULL,
   `performed_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `notes` text DEFAULT NULL,
@@ -330,11 +330,11 @@ CREATE TABLE IF NOT EXISTS `previous_houses` (
 CREATE TABLE IF NOT EXISTS `join_tokens` (
   `token_id` int(11) NOT NULL AUTO_INCREMENT,
   `token` varchar(100) NOT NULL,
-  `house_id` int(11) NOT NULL,
+  `house_id` int(11) DEFAULT NULL,
   `member_id` int(11) DEFAULT NULL,
-  `token_type` enum('member_invite','house_transfer') DEFAULT 'member_invite',
+  `token_type` enum('member_invite','house_transfer') NOT NULL DEFAULT 'member_invite',
   `expires_at` datetime NOT NULL,
-  `is_used` tinyint(1) DEFAULT 0,
+  `is_used` tinyint(1) NOT NULL DEFAULT 0,
   `used_by` int(11) DEFAULT NULL,
   `used_at` datetime DEFAULT NULL,
   `created_by` int(11) DEFAULT NULL,
@@ -344,7 +344,8 @@ CREATE TABLE IF NOT EXISTS `join_tokens` (
   KEY `idx_house` (`house_id`),
   KEY `idx_member` (`member_id`),
   KEY `idx_token` (`token`),
-  KEY `idx_token_expires` (`token`, `expires_at`)
+  KEY `idx_token_expires` (`token`, `expires_at`),
+  KEY `idx_house_type_created` (`house_id`, `token_type`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ========================================

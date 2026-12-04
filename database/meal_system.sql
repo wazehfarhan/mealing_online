@@ -84,7 +84,7 @@ CREATE TABLE `expenses` (
   `expense_id` int(11) NOT NULL AUTO_INCREMENT,
   `house_id` int(11) NOT NULL,
   `amount` decimal(10,2) NOT NULL,
-  `category` enum('Rice','Fish','Meat','Vegetables','Gas','Internet','Utility','Others') NOT NULL DEFAULT 'Others',
+  `category` enum('Rice','Fish','Meat','Vegetables','Gas','Internet','Utility','Spices','Oil','Food','Others') NOT NULL DEFAULT 'Others',
   `description` text DEFAULT NULL,
   `expense_date` date NOT NULL,
   `created_by` int(11) NOT NULL,

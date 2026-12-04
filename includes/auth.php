@@ -1,14 +1,7 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/logging.php';
-
 init_logging();
-audit_log_event('request.received', [
-    'method' => $_SERVER['REQUEST_METHOD'] ?? 'CLI',
-    'path' => parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/',
-    'query_parameter_names' => array_keys($_GET),
-    'form_field_names' => array_keys($_POST),
-]);
 
 class Auth {
     private mysqli $conn;
@@ -137,7 +130,11 @@ class Auth {
     public function requireLogin(): void {
         if (!$this->isLoggedIn()) {
             audit_log_event('auth.login.required');
-            $_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'];
+            if (PHP_SAPI === 'cli') {
+                throw new RuntimeException('Authentication is required.');
+            }
+
+            $_SESSION['redirect_url'] = $_SERVER['REQUEST_URI'] ?? '/';
             header("Location: ../auth/login.php");
             exit();
         }
@@ -152,6 +149,10 @@ class Auth {
         $user_id = (int) ($_SESSION['user_id'] ?? 0);
         if ($user_id < 1) {
             audit_log_event('auth.role.rejected', ['reason' => 'missing_user_id']);
+            if (PHP_SAPI === 'cli') {
+                throw new RuntimeException('A valid user session is required.');
+            }
+
             header("Location: ../auth/login.php");
             exit();
         }
