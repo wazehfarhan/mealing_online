@@ -75,6 +75,7 @@ A comprehensive web-based application for managing meals in hostels, messes, and
    - For production, set `ENVIRONMENT=production` and `WEB_SETUP_ENABLED=false`, then run `php setup.php` from a trusted server shell before making the site public. HTTP access to `setup.php` is disabled in production.
    - On Nginx, deny access to dotfiles or keep `.env` outside the document root; `.htaccess` protection applies only to Apache.
    - The installer only initializes an empty database; it cannot reset or modify an existing database.
+   - To upgrade an existing database, select the application database and run `database/database_updates.sql`. It consolidates the applicable legacy migrations and compatibility updates; add future update queries there as idempotent SQL.
    - After setup, remove the initial password values from `.env`.
 
 ### Initial Login
@@ -212,21 +213,21 @@ members (1) ───> (N) deposits
 
 ### Database Configuration
 
-Edit `config/database.php`:
+Set these values in `.env` (do not put production credentials in source files):
 
-```php
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'meal_system');
+```dotenv
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=meal_app
+DB_PASS=replace-with-a-strong-password
+DB_NAME=meal_system
 ```
+
+The application connects directly to the configured database and does not need permission to create databases on normal requests. On Ubuntu, provision the database and a dedicated MySQL/MariaDB user before deploying. The installer can create a missing database, so its database account needs that additional privilege; use an appropriately restricted account for normal application traffic.
 
 ### Site Configuration
 
-```php
-define('SITE_NAME', 'Meal Management System');
-define('BASE_URL', 'http://localhost/mealing_online/');
-```
+Database and environment settings are loaded from `.env`; do not edit credentials in PHP source files. Configure Apache with HTTPS for public deployments and keep `.env` outside the document root when possible.
 
 ## 📱 User Roles
 

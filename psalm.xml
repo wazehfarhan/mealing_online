@@ -6,7 +6,6 @@
         <directory name="." />
         <ignoreFiles>
             <directory name="vendor" />
-            <directory name="node_modules" />
         </ignoreFiles>
     </projectFiles>
 
