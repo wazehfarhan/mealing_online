@@ -62,8 +62,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 $error = "Selected member does not belong to your house";
             } else {
                 // Insert deposit with house_id
-                $sql = "INSERT INTO deposits (house_id, member_id, amount, deposit_date, description, created_by) 
-                        VALUES (?, ?, ?, ?, ?, ?)";
+                $sql = "INSERT INTO deposits (house_id, member_id, amount, deposit_date, description, created_by, updated_at) 
+                        VALUES (?, ?, ?, ?, ?, ?, NOW())";
                 $stmt = mysqli_prepare($conn, $sql);
                 mysqli_stmt_bind_param($stmt, "iidssi", $house_id, $member_id, $amount, $deposit_date, $description, $created_by);
                 
