@@ -1,0 +1,223 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.mealma.mealapp"
+4    android:versionCode="2"
+5    android:versionName="1.0.1" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:5:5-67
+11-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:6:5-79
+12-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:6:22-76
+13
+14    <permission
+14-->[androidx.core:core:1.12.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/6b5b6122bf67546ff1a338a93c174919/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+15        android:name="com.mealma.mealapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+15-->[androidx.core:core:1.12.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/6b5b6122bf67546ff1a338a93c174919/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+16        android:protectionLevel="signature" />
+16-->[androidx.core:core:1.12.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/6b5b6122bf67546ff1a338a93c174919/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+17
+18    <uses-permission android:name="com.mealma.mealapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+18-->[androidx.core:core:1.12.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/6b5b6122bf67546ff1a338a93c174919/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+18-->[androidx.core:core:1.12.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/6b5b6122bf67546ff1a338a93c174919/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+19
+20    <application
+20-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:8:5-77:19
+21        android:name="com.mealma.mealapp.ui.MealApplication"
+21-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:9:9-43
+22        android:allowBackup="false"
+22-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:10:9-36
+23        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+23-->[androidx.core:core:1.12.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/6b5b6122bf67546ff1a338a93c174919/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+24        android:extractNativeLibs="true"
+25        android:icon="@mipmap/ic_launcher"
+25-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:11:9-43
+26        android:label="@string/app_name"
+26-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:12:9-41
+27        android:roundIcon="@mipmap/ic_launcher_round"
+27-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:13:9-54
+28        android:supportsRtl="true"
+28-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:14:9-35
+29        android:theme="@style/Theme.MealApp"
+29-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:16:9-45
+30        android:usesCleartextTraffic="true" >
+30-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:15:9-44
+31        <activity
+31-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:19:9-27:20
+32            android:name="com.mealma.mealapp.ui.web.WebActivity"
+32-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:20:13-47
+33            android:exported="true"
+33-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:21:13-36
+34            android:windowSoftInputMode="adjustResize" >
+34-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:22:13-55
+35            <intent-filter>
+35-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:23:13-26:29
+36                <action android:name="android.intent.action.MAIN" />
+36-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:24:17-69
+36-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:24:25-66
+37
+38                <category android:name="android.intent.category.LAUNCHER" />
+38-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:25:17-77
+38-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:25:27-74
+39            </intent-filter>
+40        </activity>
+41        <activity
+41-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:29:9-34:20
+42            android:name="com.mealma.mealapp.ui.login.LoginActivity"
+42-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:30:13-51
+43            android:exported="false"
+43-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:31:13-37
+44            android:theme="@style/Theme.MealApp.Login"
+44-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:32:13-55
+45            android:windowSoftInputMode="adjustResize" >
+45-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:33:13-55
+46        </activity>
+47        <activity
+47-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:36:9-40:58
+48            android:name="com.mealma.mealapp.ui.register.RegisterActivity"
+48-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:37:13-57
+49            android:exported="false"
+49-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:38:13-37
+50            android:parentActivityName="com.mealma.mealapp.ui.login.LoginActivity"
+50-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:39:13-65
+51            android:windowSoftInputMode="adjustResize" />
+51-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:40:13-55
+52        <activity
+52-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:42:9-45:68
+53            android:name="com.mealma.mealapp.ui.dashboard.DashboardActivity"
+53-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:43:13-59
+54            android:exported="false"
+54-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:44:13-37
+55            android:parentActivityName="com.mealma.mealapp.ui.login.LoginActivity" />
+55-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:45:13-65
+56        <activity
+56-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:47:9-50:76
+57            android:name="com.mealma.mealapp.ui.members.MembersActivity"
+57-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:48:13-55
+58            android:exported="false"
+58-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:49:13-37
+59            android:parentActivityName="com.mealma.mealapp.ui.dashboard.DashboardActivity" />
+59-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:50:13-73
+60        <activity
+60-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:52:9-55:76
+61            android:name="com.mealma.mealapp.ui.meals.MealsActivity"
+61-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:53:13-51
+62            android:exported="false"
+62-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:54:13-37
+63            android:parentActivityName="com.mealma.mealapp.ui.dashboard.DashboardActivity" />
+63-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:55:13-73
+64        <activity
+64-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:57:9-60:76
+65            android:name="com.mealma.mealapp.ui.expenses.ExpensesActivity"
+65-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:58:13-57
+66            android:exported="false"
+66-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:59:13-37
+67            android:parentActivityName="com.mealma.mealapp.ui.dashboard.DashboardActivity" />
+67-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:60:13-73
+68        <activity
+68-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:62:9-65:76
+69            android:name="com.mealma.mealapp.ui.deposits.DepositsActivity"
+69-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:63:13-57
+70            android:exported="false"
+70-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:64:13-37
+71            android:parentActivityName="com.mealma.mealapp.ui.dashboard.DashboardActivity" />
+71-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:65:13-73
+72        <activity
+72-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:67:9-70:76
+73            android:name="com.mealma.mealapp.ui.reports.ReportsActivity"
+73-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:68:13-55
+74            android:exported="false"
+74-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:69:13-37
+75            android:parentActivityName="com.mealma.mealapp.ui.dashboard.DashboardActivity" />
+75-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:70:13-73
+76        <activity
+76-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:72:9-75:76
+77            android:name="com.mealma.mealapp.ui.settings.SettingsActivity"
+77-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:73:13-57
+78            android:exported="false"
+78-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:74:13-37
+79            android:parentActivityName="com.mealma.mealapp.ui.dashboard.DashboardActivity" />
+79-->/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app/src/main/AndroidManifest.xml:75:13-73
+80
+81        <provider
+81-->[androidx.emoji2:emoji2:1.2.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/37ca53cea7c49a3227803f8d97f9eac9/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+82            android:name="androidx.startup.InitializationProvider"
+82-->[androidx.emoji2:emoji2:1.2.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/37ca53cea7c49a3227803f8d97f9eac9/transformed/emoji2-1.2.0/AndroidManifest.xml:25:13-67
+83            android:authorities="com.mealma.mealapp.androidx-startup"
+83-->[androidx.emoji2:emoji2:1.2.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/37ca53cea7c49a3227803f8d97f9eac9/transformed/emoji2-1.2.0/AndroidManifest.xml:26:13-68
+84            android:exported="false" >
+84-->[androidx.emoji2:emoji2:1.2.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/37ca53cea7c49a3227803f8d97f9eac9/transformed/emoji2-1.2.0/AndroidManifest.xml:27:13-37
+85            <meta-data
+85-->[androidx.emoji2:emoji2:1.2.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/37ca53cea7c49a3227803f8d97f9eac9/transformed/emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+86                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+86-->[androidx.emoji2:emoji2:1.2.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/37ca53cea7c49a3227803f8d97f9eac9/transformed/emoji2-1.2.0/AndroidManifest.xml:30:17-75
+87                android:value="androidx.startup" />
+87-->[androidx.emoji2:emoji2:1.2.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/37ca53cea7c49a3227803f8d97f9eac9/transformed/emoji2-1.2.0/AndroidManifest.xml:31:17-49
+88            <meta-data
+88-->[androidx.lifecycle:lifecycle-process:2.7.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/798b2f56881f2eb58c936265263a927e/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
+89                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+89-->[androidx.lifecycle:lifecycle-process:2.7.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/798b2f56881f2eb58c936265263a927e/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+90                android:value="androidx.startup" />
+90-->[androidx.lifecycle:lifecycle-process:2.7.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/798b2f56881f2eb58c936265263a927e/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
+91            <meta-data
+91-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+92                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+92-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+93                android:value="androidx.startup" />
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+94        </provider>
+95
+96        <service
+96-->[androidx.room:room-runtime:2.6.1] /Users/w2zullah/.gradle/caches/9.9.4/transforms/4535958a476011af14d03470cc9f47fd/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
+97            android:name="androidx.room.MultiInstanceInvalidationService"
+97-->[androidx.room:room-runtime:2.6.1] /Users/w2zullah/.gradle/caches/9.9.4/transforms/4535958a476011af14d03470cc9f47fd/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
+98            android:directBootAware="true"
+98-->[androidx.room:room-runtime:2.6.1] /Users/w2zullah/.gradle/caches/9.9.4/transforms/4535958a476011af14d03470cc9f47fd/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
+99            android:exported="false" />
+99-->[androidx.room:room-runtime:2.6.1] /Users/w2zullah/.gradle/caches/9.9.4/transforms/4535958a476011af14d03470cc9f47fd/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+100
+101        <receiver
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+102            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+103            android:directBootAware="false"
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+104            android:enabled="true"
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+105            android:exported="true"
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+106            android:permission="android.permission.DUMP" >
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+107            <intent-filter>
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+108                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+109            </intent-filter>
+110            <intent-filter>
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+111                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+112            </intent-filter>
+113            <intent-filter>
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+114                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+114-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+114-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+115            </intent-filter>
+116            <intent-filter>
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+117                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+117-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+117-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/w2zullah/.gradle/caches/9.9.4/transforms/e9297a49a9e9923771510950d69db3b2/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+118            </intent-filter>
+119        </receiver>
+120    </application>
+121
+122</manifest>

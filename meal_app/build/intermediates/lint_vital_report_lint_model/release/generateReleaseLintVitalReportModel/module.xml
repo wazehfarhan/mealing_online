@@ -1,0 +1,19 @@
+<lint-module
+    format="1"
+    dir="/Applications/XAMPP/xamppfiles/htdocs/mealing_online/meal_app"
+    name=":"
+    type="APP"
+    maven=":meal_app:unspecified"
+    agpVersion="8.4.0"
+    buildFolder="build"
+    bootClassPath="/Users/w2zullah/Library/Android/sdk/platforms/android-34/android.jar:/Users/w2zullah/Library/Android/sdk/build-tools/34.0.0/core-lambda-stubs.jar"
+    javaSourceLevel="1.8"
+    compileTarget="android-34"
+    neverShrinking="true">
+  <lintOptions
+      abortOnError="true"
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="release"/>
+</lint-module>

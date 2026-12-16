@@ -344,6 +344,19 @@ Returns real-time system statistics:
 }
 ```
 
+### Android app
+
+The Android app opens `https://mealsa.great-site.net/` in an in-app WebView. It uses the website's own login, registration, and PHP session, with JavaScript and cookies enabled for browser-based flows. The WebView start URL is configured in `meal_app/src/main/java/com/mealma/mealapp/ui/web/WebActivity.kt`.
+
+The PHP endpoints in `api/` remain available for native API clients and must return JSON directly; browser verification pages are not valid API responses. Build the Android app with:
+
+```sh
+cd meal_app
+./gradlew assembleDebug
+```
+
+The debug APK is written to `meal_app/build/outputs/apk/debug/meal_app-debug.apk`.
+
 ## 📝 Usage Guide
 
 ### Setting Up Your House

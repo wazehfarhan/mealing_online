@@ -1,0 +1,62 @@
+[
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/activity_deposits.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/activity_deposits.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/item_member.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/item_member.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/item_expense.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/item_expense.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/item_meal.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/item_meal.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/activity_web.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/activity_web.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/item_member_report.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/item_member_report.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/activity_register.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/activity_members.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/activity_members.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/activity_login.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/activity_dashboard.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/activity_dashboard.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/activity_settings.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/activity_meals.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/activity_meals.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/activity_expenses.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/activity_expenses.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/activity_reports.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/activity_reports.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeDebugResources-3:/layout/item_deposit.xml",
+        "source": "com.mealma.mealapp-main-6:/layout/item_deposit.xml"
+    }
+]

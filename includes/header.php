@@ -162,6 +162,14 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
             top: 0;
             z-index: 1000;
         }
+
+        .sidebar-menu {
+            flex: 1;
+        }
+
+        .sidebar-toggle {
+            display: none;
+        }
         
         .sidebar .nav-link {
             color: #bdc3c7;
@@ -189,6 +197,7 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
             margin-left: 250px;
             padding: 0;
             min-height: 100vh;
+            min-width: 0;
         }
         
         .navbar-top {
@@ -202,6 +211,7 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
         
         .content-wrapper {
             padding: 30px;
+            min-width: 0;
         }
         
         .stat-card {
@@ -317,6 +327,13 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
         .text-purple { color: var(--purple-color) !important; }
         .text-orange { color: var(--orange-color) !important; }
         
+        @media (min-width: 769px) {
+            .sidebar .sidebar-menu.collapse:not(.show) {
+                display: flex !important;
+                flex-direction: column;
+            }
+        }
+
         @media (max-width: 768px) {
             .sidebar {
                 width: 100%;
@@ -327,12 +344,86 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
             .main-content {
                 margin-left: 0;
             }
+
+            .sidebar-heading {
+                padding: 14px 16px !important;
+            }
+
+            .sidebar-heading h4 {
+                font-size: 1.1rem;
+            }
+
+            .sidebar-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .sidebar-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                z-index: 1001;
+                max-height: calc(100vh - 74px);
+                overflow-y: auto;
+                background: linear-gradient(180deg, var(--primary-color) 0%, #1a2530 100%);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            }
+
+            .sidebar .nav-link {
+                padding: 10px 16px;
+            }
+
+            .navbar-top {
+                padding: 12px 16px;
+            }
+
+            .navbar-top > .d-flex {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .navbar-top .page-title {
+                font-size: 1.1rem;
+                overflow-wrap: anywhere;
+            }
+
+            .navbar-top .dropdown-toggle {
+                max-width: 48vw;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .content-wrapper {
+                padding: 16px 12px;
+            }
+
+            .content-wrapper .table {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .content-wrapper .table th,
+            .content-wrapper .table td {
+                white-space: nowrap;
+            }
+
+            .content-wrapper .card-header {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="sidebar d-flex flex-column">
-        <div class="p-4">
+        <div class="sidebar-heading p-4 d-flex align-items-center justify-content-between">
+            <div>
             <h4 class="text-white mb-0">
                 <i class="fas fa-utensils me-2"></i>
                 <?php echo isset($_SESSION['role']) && $_SESSION['role'] === 'manager' ? 'Manager Panel' : 'Member Panel'; ?>
@@ -356,8 +447,13 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
                 </span>
                 <?php endif; ?>
             </small>
+            </div>
+            <button class="btn btn-outline-light sidebar-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
-        
+
+        <div class="sidebar-menu collapse" id="sidebarMenu">
         <ul class="nav flex-column px-3 flex-grow-1">
             <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'manager'): ?>
             <!-- Manager Menu -->
@@ -456,6 +552,7 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
             <div class="text-center text-muted mt-3">
                 <small>&copy; <?php echo date('Y'); ?> Meal System</small>
             </div>
+        </div>
         </div>
     </div>
     

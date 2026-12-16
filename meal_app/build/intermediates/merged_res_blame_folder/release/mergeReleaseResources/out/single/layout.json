@@ -1,0 +1,62 @@
+[
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/item_member.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/item_member.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/item_member_report.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/item_member_report.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/activity_register.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/activity_register.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/item_deposit.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/item_deposit.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/activity_expenses.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/activity_expenses.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/item_expense.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/item_expense.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/activity_meals.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/activity_meals.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/activity_settings.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/activity_login.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.mealma.mealapp-mergeReleaseResources-3:/layout/activity_web.xml",
+        "source": "com.mealma.mealapp-main-5:/layout/activity_web.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/activity_deposits.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/activity_deposits.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/activity_dashboard.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/activity_dashboard.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/activity_members.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/activity_members.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/activity_reports.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/activity_reports.xml"
+    },
+    {
+        "merged": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-mergeReleaseResources-3:/layout/item_meal.xml",
+        "source": "/Users/w2zullah/.gradle/daemon/9.9.4/com.mealma.mealapp-main-5:/layout/item_meal.xml"
+    }
+]

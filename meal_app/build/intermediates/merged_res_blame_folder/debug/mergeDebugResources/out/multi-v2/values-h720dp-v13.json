@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.mealma.mealapp-mergeDebugResources-2:/values-h720dp-v13/values-h720dp-v13.xml",
+            "map": [
+                {
+                    "source": "/Users/w2zullah/.gradle/caches/9.9.4/transforms/f128a8f94bb8ba184c0ccc8b6f2a03cf/transformed/appcompat-1.6.1/res/values-h720dp-v13/values-h720dp-v13.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "66",
+                        "endOffsets": "117"
+                    }
+                }
+            ]
+        }
+    ]
+}
