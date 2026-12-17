@@ -203,7 +203,7 @@ mysqli_stmt_close($prev_members_stmt);
 ?>
 <div class="row mb-4">
     <div class="col-12">
-        <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex justify-content-between align-items-center members-page-header">
             <div>
                 <h4 class="page-title mb-0">Manage Members</h4>
                 <p class="text-muted mb-0">
@@ -223,7 +223,7 @@ mysqli_stmt_close($prev_members_stmt);
                     Inactive: <?php echo $inactive_count; ?>
                 </p>
             </div>
-            <div>
+            <div class="members-page-actions">
                 <a href="add_member.php" class="btn btn-primary">
                     <i class="fas fa-user-plus me-2"></i>Add New Member
                 </a>
@@ -266,7 +266,7 @@ mysqli_stmt_close($prev_members_stmt);
                 </div>
                 <?php else: ?>
                 <div class="table-responsive">
-                    <table class="table table-hover datatable">
+                    <table class="table table-hover datatable members-directory-table">
                         <thead class="table-light">
                             <tr>
                                 <th>#</th>
@@ -406,7 +406,7 @@ mysqli_stmt_close($prev_members_stmt);
                 </div>
                 
                 <div class="row mt-4">
-                    <div class="col-md-6">
+                    <div class="col-md-6 mobile-instructions">
                         <div class="card border-primary">
                             <div class="card-body">
                                 <h6><i class="fas fa-info-circle me-2"></i>Instructions</h6>

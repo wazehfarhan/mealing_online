@@ -127,7 +127,7 @@ $members_no_account = mysqli_fetch_all($members_no_account_result, MYSQLI_ASSOC)
 </div>
 
 <!-- Stats Cards -->
-<div class="row">
+<div class="row mobile-summary-grid">
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card stat-card border-left-primary">
             <div class="card-body">
@@ -502,7 +502,7 @@ $members_no_account = mysqli_fetch_all($members_no_account_result, MYSQLI_ASSOC)
                     </div>
                     
                     <div class="col-12">
-                        <div class="alert-su alert-info mt-3">
+                        <div class="alert-su alert-info mt-3 mobile-instructions">
                             <h6><i class="fas fa-info-circle me-2"></i>Report Includes:</h6>
                             <ul class="mb-0">
                                 <li>Member-wise meal count and cost</li>
