@@ -415,7 +415,7 @@ require_once '../includes/header.php';
                         </h5>
                     </div>
                     <div class="card-body">
-                        <p class="text-muted">Use a join token provided by a house manager.</p>
+                        <p class="text-muted mobile-instructions">Use a join token provided by a house manager.</p>
                         
                         <form method="POST" action="">
                             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token); ?>">
@@ -444,7 +444,7 @@ require_once '../includes/header.php';
                         </h5>
                     </div>
                     <div class="card-body">
-                        <p class="text-muted">Search for a house by its code (if open for joining).</p>
+                        <p class="text-muted mobile-instructions">Search for a house by its code (if open for joining).</p>
                         
                         <form method="POST" action="">
                             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token); ?>">

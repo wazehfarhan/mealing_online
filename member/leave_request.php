@@ -338,7 +338,7 @@ require_once '../includes/header.php';
             </div>
         </div>
         
-        <div class="row mb-4">
+        <div class="row mb-4 mobile-summary-grid">
             <div class="col-md-3 mb-3">
                 <div class="card border-primary">
                     <div class="card-body text-center">

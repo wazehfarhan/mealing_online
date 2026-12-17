@@ -642,7 +642,7 @@ mysqli_stmt_close($status_stmt);
         </div>
         
         <!-- Stats Overview -->
-        <div class="row mb-4">
+        <div class="row mb-4 mobile-summary-grid">
             <div class="col-md-3">
                 <div class="card stat-card border-success shadow">
                     <div class="card-body text-center">
@@ -716,7 +716,7 @@ mysqli_stmt_close($status_stmt);
                         <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Year <?php echo $selected_year; ?> Summary</h5>
                     </div>
                     <div class="card-body">
-                        <div class="row">
+                        <div class="row mobile-summary-grid">
                             <div class="col-md-3">
                                 <div class="card border-primary mb-3">
                                     <div class="card-body text-center">
