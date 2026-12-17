@@ -99,7 +99,7 @@ if (!$house_info) {
     
 
     <!-- Report Cards -->
-    <div class="row mb-4">
+    <div class="row mb-4 mobile-summary-grid">
         <div class="col-md-3">
             <div class="card border-primary">
                 <div class="card-body text-center">
@@ -178,7 +178,7 @@ if (!$house_info) {
                             </div>
                         </div>
                     </form>
-                    <div class="mt-4">
+                    <div class="mt-4 mobile-instructions">
                         <h6>Report Includes:</h6>
                         <ul class="mb-0">
                             <li>Member-wise meal count and cost</li>
@@ -239,7 +239,7 @@ if (!$house_info) {
                             </div>
                         </div>
                     </form>
-                    <div class="mt-4">
+                    <div class="mt-4 mobile-instructions">
                         <h6>Member Report Includes:</h6>
                         <ul class="mb-0">
                             <li>Individual meal history</li>
