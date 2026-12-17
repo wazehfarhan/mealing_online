@@ -537,7 +537,7 @@ $transfer_tokens = mysqli_fetch_all($tokens_result, MYSQLI_ASSOC);
                 <?php endif; ?>
                 
                 <!-- Instructions -->
-                <div class="card border-info">
+                <div class="card border-info mobile-instructions">
                     <div class="card-header bg-white">
                         <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Instructions</h6>
                     </div>

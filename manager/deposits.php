@@ -381,7 +381,7 @@ if ($summary_result) {
 
 <!-- Summary -->
 <?php if ($total_records > 0): ?>
-<div class="row mb-4">
+<div class="row mb-4 mobile-summary-grid">
     <div class="col-md-3">
         <div class="card border-success">
             <div class="card-body text-center">

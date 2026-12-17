@@ -319,7 +319,7 @@ if (isset($stmt)) {
         </div>
 
         <!-- Summary Cards -->
-        <div class="row mb-4">
+        <div class="row mb-4 mobile-summary-grid">
             <div class="col-xl-3 col-md-6 mb-4">
                 <div class="card summary-card border-left-primary h-100">
                     <div class="card-body">

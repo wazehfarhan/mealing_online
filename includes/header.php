@@ -335,6 +335,10 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
         }
 
         @media (max-width: 768px) {
+            body {
+                background-color: #f3f6fb;
+            }
+
             .sidebar {
                 width: 100%;
                 position: relative;
@@ -397,25 +401,281 @@ $page_title = isset($page_title) ? $page_title : 'Dashboard';
             }
 
             .content-wrapper {
+                padding: 18px 14px 28px;
+            }
+
+            .content-wrapper > .row {
+                --bs-gutter-x: 0.85rem;
+                --bs-gutter-y: 0.25rem;
+            }
+
+            .content-wrapper .row.mobile-summary-grid > [class*="col-"] {
+                flex: 0 0 50%;
+                max-width: 50%;
+                padding-left: calc(var(--bs-gutter-x) * 0.5);
+                padding-right: calc(var(--bs-gutter-x) * 0.5);
+            }
+
+            .content-wrapper .mobile-summary-grid > [class*="col-"] > .card,
+            .content-wrapper .mobile-summary-grid > [class*="col-"] > .alert-su {
+                height: 100%;
+            }
+
+            .content-wrapper .mobile-summary-grid h2,
+            .content-wrapper .mobile-summary-grid h3 {
+                font-size: clamp(1rem, 4.2vw, 1.35rem);
+                overflow-wrap: anywhere;
+            }
+
+            .content-wrapper .row > [class*="col-"] {
+                min-width: 0;
+            }
+
+            .content-wrapper .card {
+                border: 1px solid rgba(31, 45, 61, 0.06);
+                border-radius: 14px;
+                box-shadow: 0 5px 18px rgba(31, 45, 61, 0.07) !important;
+            }
+
+            .content-wrapper .card-header {
+                padding: 14px 16px !important;
+                border-bottom-color: rgba(31, 45, 61, 0.07);
+            }
+
+            .content-wrapper .card-header h5,
+            .content-wrapper .card-header h6 {
+                font-size: 0.98rem;
+                line-height: 1.35;
+            }
+
+            .content-wrapper .card-body {
+                padding: 16px;
+            }
+
+            .content-wrapper .stat-card {
+                transform: none;
+            }
+
+            .content-wrapper .stat-card .card-body {
                 padding: 16px 12px;
             }
 
-            .content-wrapper .table {
-                display: block;
-                width: 100%;
-                max-width: 100%;
+            .content-wrapper .stat-card h3,
+            .content-wrapper .stat-card .h3 {
+                font-size: clamp(1.15rem, 5vw, 1.5rem);
+                overflow-wrap: anywhere;
+            }
+
+            .content-wrapper .content-header {
+                padding-bottom: 12px;
+                margin-bottom: 18px;
+            }
+
+            .content-wrapper h1.page-title,
+            .content-wrapper h2.page-title,
+            .content-wrapper h3.page-title,
+            .content-wrapper h4.page-title {
+                font-size: 1.3rem;
+                line-height: 1.3;
+            }
+
+            .content-wrapper .btn {
+                min-height: 42px;
+                white-space: normal;
+            }
+
+            .content-wrapper .btn-group {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .content-wrapper .btn-group > .btn {
+                border-radius: 8px !important;
+                margin-left: 0 !important;
+            }
+
+            .content-wrapper form .form-control,
+            .content-wrapper form .form-select {
+                min-height: 46px;
+                border-radius: 9px;
+            }
+
+            .content-wrapper form.row.g-3 > [class*="col-md-"] {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+
+            .content-wrapper form textarea.form-control {
+                min-height: 110px;
+            }
+
+            .content-wrapper .input-group > .form-control,
+            .content-wrapper .input-group > .form-select,
+            .content-wrapper .input-group > .input-group-text,
+            .content-wrapper .input-group > .btn {
+                min-height: 46px;
+            }
+
+            .content-wrapper .form-label {
+                margin-bottom: 6px;
+                font-weight: 600;
+            }
+
+            .content-wrapper .form-text,
+            .content-wrapper .mobile-instructions,
+            .content-wrapper .security-note {
+                display: none !important;
+            }
+
+            .content-wrapper .table-responsive {
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
+                border-radius: 10px;
             }
 
             .content-wrapper .table th,
             .content-wrapper .table td {
                 white-space: nowrap;
+                vertical-align: middle;
+                padding: 10px 12px;
             }
 
-            .content-wrapper .card-header {
+            .content-wrapper .table {
+                margin-bottom: 0;
+                font-size: 0.9rem;
+            }
+
+            .content-wrapper .dataTables_wrapper > .row {
+                row-gap: 10px;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .content-wrapper .dataTables_wrapper > .row > [class*="col-"] {
+                flex: 0 0 100%;
+                max-width: 100%;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .content-wrapper .dataTables_wrapper .dataTables_length,
+            .content-wrapper .dataTables_wrapper .dataTables_filter {
+                width: 100%;
+                text-align: left !important;
+            }
+
+            .content-wrapper .dataTables_wrapper .dataTables_length label {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 0;
+            }
+
+            .content-wrapper .dataTables_wrapper .dataTables_filter label {
+                display: block;
+                margin-bottom: 0;
+            }
+
+            .content-wrapper .dataTables_wrapper .dataTables_filter input {
+                display: block;
+                width: 100% !important;
+                margin: 6px 0 0 !important;
+            }
+
+            .content-wrapper .dataTables_wrapper .dataTables_info {
+                padding-top: 0;
+                white-space: normal;
+            }
+
+            .content-wrapper .dataTables_wrapper .dataTables_paginate {
+                overflow-x: auto;
+                text-align: left !important;
+            }
+
+            .content-wrapper .members-page-header {
+                display: block !important;
+            }
+
+            .content-wrapper .members-page-actions {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+                width: 100%;
+                margin-top: 12px;
+            }
+
+            .content-wrapper .members-page-actions .btn {
+                width: 100%;
+                margin: 0 !important;
+                padding: 8px 10px;
+            }
+
+            .content-wrapper .members-directory-table {
+                min-width: 620px;
+            }
+
+            .content-wrapper .members-directory-table th:nth-child(1),
+            .content-wrapper .members-directory-table td:nth-child(1),
+            .content-wrapper .members-directory-table th:nth-child(7),
+            .content-wrapper .members-directory-table td:nth-child(7),
+            .content-wrapper .members-directory-table th:nth-child(8),
+            .content-wrapper .members-directory-table td:nth-child(8) {
+                display: none;
+            }
+
+            .content-wrapper .members-directory-table th:nth-child(3),
+            .content-wrapper .members-directory-table td:nth-child(3) {
+                min-width: 150px;
+                max-width: 190px;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            .content-wrapper .members-directory-table td:last-child {
+                min-width: 125px;
+            }
+
+            .content-wrapper .card-header > .d-flex,
+            .content-wrapper .row > .col-12 > .d-flex.justify-content-between {
                 flex-wrap: wrap;
                 gap: 8px;
+            }
+
+            .content-wrapper .alert {
+                padding: 12px 14px;
+                border-radius: 10px;
+                overflow-wrap: anywhere;
+            }
+
+            .content-wrapper .alert p:last-child,
+            .content-wrapper .alert ul:last-child {
+                margin-bottom: 0;
+            }
+
+            .content-wrapper .dropdown-menu {
+                max-width: calc(100vw - 28px);
+            }
+        }
+
+        @media (max-width: 420px) {
+            .navbar-top {
+                padding: 10px 12px;
+            }
+
+            .content-wrapper {
+                padding: 14px 10px 24px;
+            }
+
+            .content-wrapper .card-body {
+                padding: 14px;
+            }
+
+            .content-wrapper .btn-group {
+                width: 100%;
+            }
+
+            .content-wrapper .btn-group > .btn {
+                flex: 1 1 auto;
             }
         }
     </style>
