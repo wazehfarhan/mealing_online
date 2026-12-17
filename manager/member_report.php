@@ -367,7 +367,7 @@ require_once '../includes/header.php';
                         <small class="text-muted"><?php echo $month_name . ' ' . $year; ?></small>
                     </div>
                     <div class="card-body">
-                        <div class="row">
+                        <div class="row mobile-summary-grid">
                             <div class="col-md-3">
                                 <div class="alert-su alert-info">
                                     <h6>Meal Rate</h6>

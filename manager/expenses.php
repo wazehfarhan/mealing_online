@@ -337,7 +337,7 @@ $category_breakdown = $breakdown_result ? mysqli_fetch_all($breakdown_result, MY
 <!-- =========================
      SUMMARY CARDS
 ========================= -->
-<div class="row mb-4">
+<div class="row mb-4 mobile-summary-grid">
     <div class="col-md-3">
         <div class="card border-primary">
             <div class="card-body text-center">

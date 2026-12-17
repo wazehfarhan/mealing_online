@@ -273,7 +273,7 @@ require_once '../includes/header.php';
                 </div>
             </div>
 
-            <div class="card shadow mt-4">
+            <div class="card shadow mt-4 mobile-instructions">
                 <div class="card-header bg-white py-3">
                     <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Instructions & Guidelines</h6>
                 </div>

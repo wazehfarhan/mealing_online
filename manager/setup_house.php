@@ -287,6 +287,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         .alert {
             border-radius: 8px;
         }
+        @media (max-width: 576px) {
+            body {
+                padding: 12px;
+            }
+            .setup-header,
+            .setup-body {
+                padding: 20px;
+            }
+            .mobile-instructions {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -382,7 +394,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                                 </small>
                             </div>
                             
-                            <div class="alert alert-warning">
+                            <div class="alert alert-warning mobile-instructions">
                                 <i class="fas fa-exclamation-triangle me-2"></i>
                                 <strong>Note:</strong> You'll join as a <strong>Member</strong>. Only Managers can add expenses and manage house settings.
                             </div>
