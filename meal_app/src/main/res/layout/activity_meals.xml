@@ -18,7 +18,8 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/toolbar">
+        android:layout_below="@id/toolbar"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -32,19 +33,19 @@
                 android:orientation="vertical"
                 android:layout_marginBottom="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Select Member"
-                    android:textSize="12sp"
-                    android:textColor="@color/color_text_secondary"/>
-
-                <Spinner
-                    android:id="@+id/spinnerMember"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutMemberId"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="4dp"
-                    android:background="@android:drawable/btn_dropdown"/>
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MealApp.TextInputLayout">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextMemberId"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Member ID"
+                        android:inputType="number"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/textInputLayoutMealDate"
@@ -58,9 +59,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="Meal Date (YYYY-MM-DD)"
-                        android:focusable="false"
-                        android:clickable="true"
-                        android:inputType="none"/>
+                        android:inputType="date"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -74,7 +73,7 @@
                         android:id="@+id/editTextMealCount"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Meal Count (e.g. 1.0 or 0.5)"
+                        android:hint="Meal Count"
                         android:inputType="numberDecimal"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -104,6 +103,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_marginTop="16dp"/>
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>

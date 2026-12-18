@@ -25,7 +25,7 @@
         android:text="0 meals"
         android:textColor="@color/color_text_secondary"
         android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/textViewMemberName"
+        app:layout_constraintBottom_toBottomOf="@id/textViewMemberName"
         app:layout_constraintStart_toStartOf="parent"/>
 
     <TextView
@@ -33,8 +33,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="₹0"
-        android:textColor="@color/color_text_secondary"
-        android:textSize="14sp"
+        android:textColor="@color/color_primary"
+        android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
@@ -45,7 +45,7 @@
         android:text="₹0"
         android:textColor="@color/color_text_secondary"
         android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/textViewMemberMeals"
+        app:layout_constraintBottom_toBottomOf="@id/textViewMemberName"
         app:layout_constraintStart_toStartOf="parent"/>
 
     <TextView
@@ -55,7 +55,7 @@
         android:text="₹0"
         android:textColor="@color/color_primary"
         android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/textViewMemberDeposits"
+        app:layout_constraintBottom_toBottomOf="@id/textViewDepositAmount"
         app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

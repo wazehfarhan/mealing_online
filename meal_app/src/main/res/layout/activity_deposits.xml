@@ -18,7 +18,8 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/toolbar">
+        android:layout_below="@id/toolbar"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -26,93 +27,90 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Select Member"
-                android:textSize="12sp"
-                android:textColor="@color/color_text_secondary"/>
-
-            <Spinner
-                android:id="@+id/spinnerMember"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="4dp"
-                android:background="@android:drawable/btn_dropdown"/>
-
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/textInputLayoutAmount"
+                android:id="@+id/textInputLayoutMemberId"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 style="@style/Widget.MealApp.TextInputLayout">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextAmount"
+                    android:id="@+id/editTextMemberId"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/expense_amount"
-                    android:inputType="numberDecimal"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:hint="Member ID"
+                    android:inputType="number"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/textInputLayoutDepositDate"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                style="@style/Widget.MealApp.TextInputLayout">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextDepositDate"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutAmount"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/deposit_date"
-                    android:focusable="false"
-                    android:clickable="true"
-                    android:inputType="none"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="8dp"
+                    style="@style/Widget.MealApp.TextInputLayout">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/textInputLayoutDescription"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                style="@style/Widget.MealApp.TextInputLayout">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextAmount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/expense_amount"
+                        android:inputType="numberDecimal"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextDescription"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutDepositDate"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/expense_description"
-                    android:inputType="text"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="8dp"
+                    style="@style/Widget.MealApp.TextInputLayout">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/buttonAddDeposit"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/add_deposit"
-                style="@style/Widget.MealApp.Button.Primary"/>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextDepositDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/deposit_date"
+                        android:inputType="date"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <TextView
-                android:id="@+id/textViewNoDeposits"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="No deposits found"
-                android:textColor="@color/color_text_secondary"
-                android:textSize="16sp"
-                android:layout_marginTop="24dp"
-                android:gravity="center"
-                android:visibility="gone"/>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    style="@style/Widget.MealApp.TextInputLayout">
 
-            <LinearLayout
-                android:id="@+id/linearLayoutDeposits"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="16dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextDescription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/expense_description"
+                        android:inputType="text"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonAddDeposit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/add_deposit"
+                    style="@style/Widget.MealApp.Button.Primary"/>
+
+                <TextView
+                    android:id="@+id/textViewNoDeposits"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="No deposits found"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="16sp"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center"
+                    android:visibility="gone"/>
+
+                <LinearLayout
+                    android:id="@+id/linearLayoutDeposits"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="16dp"/>
             </LinearLayout>
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>

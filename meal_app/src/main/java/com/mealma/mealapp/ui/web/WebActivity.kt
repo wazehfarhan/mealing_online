@@ -109,7 +109,7 @@ class WebActivity : AppCompatActivity() {
     }
 
     private companion object {
-        const val START_URL = "https://mealsa.great-site.net/"
+        const val START_URL = "https://mealsa.great-site.net/auth/login.php"
         const val SITE_HOST = "mealsa.great-site.net"
     }
 }

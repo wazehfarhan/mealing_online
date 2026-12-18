@@ -18,7 +18,8 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/toolbar">
+        android:layout_below="@id/toolbar"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -38,80 +39,78 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/expense_amount"
                     android:inputType="numberDecimal"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/textInputLayoutExpenseCategory"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                style="@style/Widget.MealApp.TextInputLayout">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextExpenseCategory"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutExpenseCategory"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/expense_category"
-                    android:inputType="text"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="8dp"
+                    style="@style/Widget.MealApp.TextInputLayout">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/textInputLayoutExpenseDescription"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                style="@style/Widget.MealApp.TextInputLayout">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextExpenseCategory"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/expense_category"
+                        android:inputType="text"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextExpenseDescription"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutExpenseDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/expense_description"
-                    android:inputType="text"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="8dp"
+                    style="@style/Widget.MealApp.TextInputLayout">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/textInputLayoutExpenseDate"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                style="@style/Widget.MealApp.TextInputLayout">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextExpenseDescription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/expense_description"
+                        android:inputType="text"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextExpenseDate"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/textInputLayoutExpenseDate"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/expense_date"
-                    android:focusable="false"
-                    android:clickable="true"
-                    android:inputType="none"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="8dp"
+                    style="@style/Widget.MealApp.TextInputLayout">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/buttonAddExpense"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/add_expense"
-                style="@style/Widget.MealApp.Button.Primary"/>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTextExpenseDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/expense_date"
+                        android:inputType="date"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <TextView
-                android:id="@+id/textViewNoExpenses"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="No expenses found"
-                android:textColor="@color/color_text_secondary"
-                android:textSize="16sp"
-                android:layout_marginTop="24dp"
-                android:gravity="center"
-                android:visibility="gone"/>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonAddExpense"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/add_expense"
+                    style="@style/Widget.MealApp.Button.Primary"/>
 
-            <LinearLayout
-                android:id="@+id/linearLayoutExpenses"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="16dp"/>
-        </LinearLayout>
+                <TextView
+                    android:id="@+id/textViewNoExpenses"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="No expenses found"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="16sp"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center"
+                    android:visibility="gone"/>
+
+                <LinearLayout
+                    android:id="@+id/linearLayoutExpenses"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="16dp"/>
+            </LinearLayout>
         </androidx.core.widget.NestedScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
