@@ -28,3 +28,16 @@ repair_*.php
 *.tmp
 *.temp
 
+
+# Android / Gradle build artifacts
+meal_app/build/
+meal_app/.gradle/
+*.apk
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+local.properties
+proguard/
