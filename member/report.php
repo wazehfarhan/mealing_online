@@ -726,7 +726,7 @@ if ($view_type === 'yearly') {
         <?php else: ?>
         <!-- MONTHLY VIEW CONTENT -->
         <!-- Key Statistics -->
-        <div class="row mb-4">
+        <div class="row mb-4 mobile-summary-grid">
             <div class="col-md-3">
                 <div class="card shadow">
                     <div class="card-body text-center">
